@@ -9,7 +9,7 @@
 <!-- 					<HBox height="80px">gg-21/08/2024 https://www.befunky.com/es/crear/editor-de-fotos/
 					</HBox> -->
 					
-						<Button class="cssColorBtnNegro botonFlotante" text="Manuales de usuario" icon="" press="btnLink1" type="Emphasized" tooltip="Link"/> 
+						<Button class="cssColorBtnNegro botonFlotante" text="Manuales de usuario  --- FRANK" icon="" press="btnLink1" type="Emphasized" tooltip="Link"/> 
 					
 					
 					<HBox alignItems="Center" alignContent="Center" justifyContent="Center" wrap="Wrap" class="main-container">

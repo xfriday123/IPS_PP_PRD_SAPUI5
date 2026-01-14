@@ -75,7 +75,7 @@
 
 					<IconTabBar id="idTabBarFac" expanded="true" class="sapUiResponsiveContentPadding">
 						<items>
-							<IconTabFilter key="Usuarios" text="Proveedores" count="{myParam>/listUsuarios/length}" icon="sap-icon://customer">
+							<IconTabFilter key="Usuarios" text="Proveedores SOY FRANK" count="{myParam>/listUsuarios/length}" icon="sap-icon://customer">
 								<tab:Table id="idTableUser" sort="sortDeliveryDate" rows="{ path: 'myParam>/listUsuarios'}" 
 									showNoData="No se hallaron los Proveedores." width="100%">
 									<tab:toolbar>
@@ -83,6 +83,12 @@
 											<core:Icon src="sap-icon://activity-items" alt="Cart" size="1.25rem"/>
 											<Title id="idConteoUsers" text="Tabla de Proveedores ({myParam>/listUsuarios/length})" titleStyle="H3"/>
 											<ToolbarSpacer/>
+
+											<!-- NUEVO CODIGO-->
+											<SearchField id="idSearchUsuario" placeholder="Buscar por nombre..." liveChange="onSearchUsuario" width="200px"/>
+											<Button icon="sap-icon://excel-attachment" tooltip="Exportar a Excel" press="onExportarUsuarios" type="Transparent"/>
+											<!--  -->
+
 											<CheckBox id="idChaeckAdministrador" text="Administrador" select="funcionAdministrador" valueState="Warning" selected="false" editable="true"/>
 											<CheckBox id="idChaeckEstandar" text="Estándar" select="funcionEstandar" valueState="Warning" selected="false" editable="true"/>
 											<CheckBox id="idChaeckAvanzado" text="Avanzado" select="funcionAvanzado" valueState="Warning" selected="false" editable="true" visible="false"/>
@@ -95,6 +101,7 @@
 									<tab:noData>
 										<Link class="sapUiMediumMargin" text="No se hallaron los Proveedores."/>
 									</tab:noData>
+									
 									<tab:columns>
 										<tab:Column width="30%" hAlign="Center">
 											<Text text="Usuario"/>
@@ -121,42 +128,28 @@
 												<Label text="{myParam>SOCIEDAD}"/>
 											</tab:template>
 										</tab:Column>
-										<!-- <tab:Column width="0%" hAlign="Center" visible="false">
-											<Text text=""/>
+										
+										
+
+										<!-- NUEVO CODIGO-->
+										
+										<tab:Column width="25%" hAlign="Center">
+											<Text text="Razón Social"/>
 											<tab:template>
-												<Label text="{myParam>AUTORIZACION}"/>
-											</tab:template>
-										</tab:Column> -->
-										<!-- <tab:Column width="11.75%" hAlign="Center">
-											<Text text="Registro de Suministro y Servicios"/>
-											<tab:template>
-												<a:Avatar src="sap-icon://accept" displaySize="XS" visible="{path: 'myParam>SEC_1',formatter: '.txtVisibleForm'}" displayShape="Square"/>
-											</tab:template>
-										</tab:Column>
-										<tab:Column width="11.75%" hAlign="Center">
-											<Text text="Registro por misceláneos"/>
-											<tab:template>
-												<a:Avatar src="sap-icon://accept" displaySize="XS" visible="{path: 'myParam>SEC_2',formatter: '.txtVisibleForm'}" displayShape="Square"/>
+												<Label text="{myParam>NOM_USUARIO}"/>
 											</tab:template>
 										</tab:Column>
-										<tab:Column width="11.75%" hAlign="Center">
-											<Text text="Registro Nota Cred. con pedido"/>
+
+										<tab:Column width="25%" hAlign="Center">
+											<Text text="Correo Portal"/>
 											<tab:template>
-												<a:Avatar src="sap-icon://accept" displaySize="XS" visible="{path: 'myParam>SEC_6',formatter: '.txtVisibleForm'}" displayShape="Square"/>
+												<Label text="{myParam>CORREO}"/>
 											</tab:template>
 										</tab:Column>
-										<tab:Column width="11.75%" hAlign="Center">
-											<Text text="Reporte de factura"/>
-											<tab:template>
-												<a:Avatar src="sap-icon://accept" displaySize="XS" visible="{path: 'myParam>SEC_7',formatter: '.txtVisibleForm'}" displayShape="Square"/>
-											</tab:template>
-										</tab:Column> -->
-										<!--<tab:Column width="11.75%" hAlign="Center">
-											<Text text="Reporte de consignaciones"/>
-											<tab:template>
-												<a:Avatar src="sap-icon://accept" displaySize="XS" visible="{path: 'myParam>SEC_8',formatter: '.txtVisibleForm'}" displayShape="Square"/>
-											</tab:template>
-										</tab:Column>-->
+
+
+										
+										
 										<tab:Column width="10%" hAlign="Center">
 											<Text text="Acción"/>
 											<tab:template>

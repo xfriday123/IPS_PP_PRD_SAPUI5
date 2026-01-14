@@ -189,6 +189,7 @@ sap.ui.define([
                 }.bind(this)
             });
 
+            //obtencion de los datos get
             $.ajax({
                 type: "GET",
                 url: "/cpdb2/getAdminData.php?SOC=" + oModel.getProperty("/usuarioSociedad") + "&USR=" + oModel.getProperty("/usuarioLoginID"),
@@ -201,7 +202,7 @@ sap.ui.define([
                     data.forEach(reg => {
                         o_llave = {};
                         o_llave.AUTORIZACION = reg.GPO_AUT === "GADM" ? "ADMIN" : "ESTAN";
-                        o_llave.EMAIL = "";
+                        o_llave.EMAIL = reg.EMAIL_USR || "";
                         o_llave.ESTADO = "";
                         o_llave.ESTADOG = "";
                         o_llave.LIFNR = "";
@@ -3736,6 +3737,31 @@ sap.ui.define([
             var binding = list.getBinding("rows");
             binding.filter(new sap.ui.model.Filter(filtersT, true));
         },
+
+        //================= CODIGO NUEVO =======================
+        onSearchUsuario: function(oEvent) {
+            var sQuery = oEvent.getParameter("value");
+            var oTable = this.getView().byId("idTableUser");
+            var oBinding = oTable.getBinding("rows");
+            
+            if (sQuery) {
+                var aFilters = [];
+                var oFilter = new sap.ui.model.Filter("NOM_USUARIO", sap.ui.model.FilterOperator.Contains, sQuery);
+                aFilters.push(oFilter);
+                oBinding.filter(aFilters);
+            } else {
+                oBinding.filter([]);
+            }
+        },
+
+
+
+
+
+
+
+        // ========================================
+
         onPressCrearEmpresa: function (evt) {
 
             var oThis = this;
@@ -4623,5 +4649,7 @@ sap.ui.define([
             return aCols;
         },
         onPress_logout: function () { window.location.replace('./logout'); },
+
+
     });
 });
