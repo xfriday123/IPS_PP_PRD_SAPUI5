@@ -202,7 +202,7 @@ sap.ui.define([
                     data.forEach(reg => {
                         o_llave = {};
                         o_llave.AUTORIZACION = reg.GPO_AUT === "GADM" ? "ADMIN" : "ESTAN";
-                        o_llave.EMAIL = reg.EMAIL_USR || "";
+                        o_llave.CORREO = reg.CORREO  || "";
                         o_llave.ESTADO = "";
                         o_llave.ESTADOG = "";
                         o_llave.LIFNR = "";
@@ -2258,7 +2258,7 @@ sap.ui.define([
                     }.bind(this)
                 });
                 dialogA.open();
-            }else if (objeto.SERVICIO === "Validacion_PERIODO_ACTUAL") {
+            } else if (objeto.SERVICIO === "Validacion_PERIODO_ACTUAL") {
                 var dialogA = new sap.m.Dialog({
                     title: "Mensaje de confirmación",
                     type: "Message",
@@ -3456,6 +3456,23 @@ sap.ui.define([
                             checkBox02
                         ]
                     }),
+                     new sap.m.Toolbar({
+                        height: "auto",
+                        width: "100%",
+                        content: [new sap.m.Label({
+                            text: "Correo : ",
+                            textAlign: "Right",
+                            width: "30%"
+                        }),
+                        new sap.m.Input({
+                            id: "idCorreo",
+                            value: objeto.CORREO || "",
+                            placeholder: "Ingrese correo electrónico...",
+                            width: "70%",
+                            editable: true
+                        })
+                        ]
+                    }),
                 ],
                 beginButton: new sap.m.Button({
                     text: 'Guardar',
@@ -3491,7 +3508,8 @@ sap.ui.define([
                                         "TABLA": "T_USER",
                                         "SOCIEDAD": objeto.SOCIEDAD,
                                         "ID_USR": objeto.ID_USR,
-                                        "GPO_AUT": o_autorizacion
+                                        "GPO_AUT": o_autorizacion,
+                                        "CORREO": sap.ui.getCore().byId("idCorreo").getValue()
                                     }
                                     console.log(oEnvOdata);
 
@@ -3739,25 +3757,25 @@ sap.ui.define([
         },
 
         //================= CODIGO NUEVO =======================
-        onSearchUsuario: function(oEvent) {
-            var sQuery = oEvent.getParameter("value");
+        onSearchUsuario: function (oEvent) {
+            var sNombre = oEvent.getParameter("value"); 
+            var filters1 = [];
+            var filtersT = [];
+
+            this.getView().byId("idChaeckEstandar").setSelected(false);
+            this.getView().byId("idChaeckAdministrador").setSelected(false);
+
+            if (sNombre) {
+               
+                var filter = new sap.ui.model.Filter("NOM_USUARIO", sap.ui.model.FilterOperator.Contains, sNombre);
+                filters1.push(filter);
+                filtersT.push(new sap.ui.model.Filter(filters1, false)); 
+            }
+
             var oTable = this.getView().byId("idTableUser");
             var oBinding = oTable.getBinding("rows");
-            
-            if (sQuery) {
-                var aFilters = [];
-                var oFilter = new sap.ui.model.Filter("NOM_USUARIO", sap.ui.model.FilterOperator.Contains, sQuery);
-                aFilters.push(oFilter);
-                oBinding.filter(aFilters);
-            } else {
-                oBinding.filter([]);
-            }
+            oBinding.filter(new sap.ui.model.Filter(filtersT, true));
         },
-
-
-
-
-
 
 
         // ========================================
@@ -4458,7 +4476,7 @@ sap.ui.define([
             if (est !== "" && est !== null && est !== undefined) {
                 if (est === "Validacion_CPE_SUNAT") {
                     return "Habilitar / Inhabilitar";
-                }else if (est === "Validacion_PERIODO_ACTUAL") {
+                } else if (est === "Validacion_PERIODO_ACTUAL") {
                     return "Habilitar / Inhabilitar";
                 } else if (est === "Validacion_dias_habiles") {
                     return "Habilitar / Inhabilitar";
@@ -4552,6 +4570,42 @@ sap.ui.define([
                 error: function (oError) { }.bind(this)
             }); */
         },
+
+
+
+        onPressExcelCentroCosto: function () {
+            var aColumns = [
+                { label: 'ID CECO', property: 'OBJ_CO', type: 'string' },
+                { label: 'Descripción', property: 'DESC_OBJ_CO', type: 'string' }
+            ];
+            this.exportTableToExcel("/listaObj_Co", aColumns, "ReporteCECO.xlsx");
+        },
+
+        exportTableToExcel: function (sModelPath, aColumns, sFileName) {
+            var oModel = this.getView().getModel("myParam");
+            var aData = oModel.getProperty(sModelPath);
+            if (!aData || aData.length == 0) {
+                MessageToast.show("No hay datos para exportar");
+                return;
+            }
+            var oSettings = {
+                workbook: {
+                    columns: aColumns
+                },
+                dataSource: aData,
+                fileName: sFileName
+            };
+            var oSheet = new sap.ui.export.Spreadsheet(oSettings);
+            oSheet.build()
+                .then(function () {
+                    MessageToast.show("Archivo exportado con éxito");
+                })
+                .catch(function (oError) {
+                    MessageToast.show("Error al exportar el archivo: " + oError);
+                });
+        },
+
+
         onExport: function () {
             var aCols, aProducts, oSettings, oSheet;
             aCols = this.createColumnConfig();

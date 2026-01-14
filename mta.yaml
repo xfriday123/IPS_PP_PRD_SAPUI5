@@ -1,6 +1,6 @@
 _schema-version: "3.2"
 ID: sapui5-rv-app-qas
-version: 0.0.1
+version: 0.0.8
 modules:
   - name: sapui5-rv-app-qas-approuter
     type: approuter.nodejs

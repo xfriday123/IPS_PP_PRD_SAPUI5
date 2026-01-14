@@ -75,7 +75,7 @@
 
 					<IconTabBar id="idTabBarFac" expanded="true" class="sapUiResponsiveContentPadding">
 						<items>
-							<IconTabFilter key="Usuarios" text="Proveedores SOY FRANK" count="{myParam>/listUsuarios/length}" icon="sap-icon://customer">
+							<IconTabFilter key="Usuarios" text="Proveedores" count="{myParam>/listUsuarios/length}" icon="sap-icon://customer">
 								<tab:Table id="idTableUser" sort="sortDeliveryDate" rows="{ path: 'myParam>/listUsuarios'}" 
 									showNoData="No se hallaron los Proveedores." width="100%">
 									<tab:toolbar>
@@ -85,8 +85,10 @@
 											<ToolbarSpacer/>
 
 											<!-- NUEVO CODIGO-->
-											<SearchField id="idSearchUsuario" placeholder="Buscar por nombre..." liveChange="onSearchUsuario" width="200px"/>
-											<Button icon="sap-icon://excel-attachment" tooltip="Exportar a Excel" press="onExportarUsuarios" type="Transparent"/>
+										
+											<Input id="idSearchUsuario" value="" type="Text" placeholder="Ingrese razon social..." liveChange="onSearchUsuario" required="true" width="20%" editable="true"
+												maxLength="16"/>
+											<Button icon="sap-icon://excel-attachment" text="Exportar" tooltip="Exportar Proveedores a Excel" press="onPressExcelCentroCosto" type="Transparent"/>
 											<!--  -->
 
 											<CheckBox id="idChaeckAdministrador" text="Administrador" select="funcionAdministrador" valueState="Warning" selected="false" editable="true"/>
