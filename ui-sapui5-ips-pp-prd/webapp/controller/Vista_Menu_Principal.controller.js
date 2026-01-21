@@ -453,7 +453,7 @@ sap.ui.define([
 
             var oView = this.getView();
             var oModel = oView.getModel("myParam");
-            this.showmessagepopover();
+            //this.showmessagepopover();
             this.onAfterRendering2();
         },
 
@@ -466,7 +466,7 @@ sap.ui.define([
 
             this.varGlobalContadorIniS = 0;
             this.varGlobalContadorIniE = 0;
-            this.showmessagepopover();
+            //this.showmessagepopover();
 
             this.getView().byId("idItem1").setVisible(false);
             this.getView().byId("idItem2").setVisible(false);

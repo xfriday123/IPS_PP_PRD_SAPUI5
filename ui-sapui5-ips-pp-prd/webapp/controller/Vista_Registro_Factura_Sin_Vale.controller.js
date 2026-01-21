@@ -4,8 +4,10 @@ sap.ui.define([
 	"sap/m/MessageBox",
 	"sap/m/MessageToast",
 	"sap/ui/core/BusyIndicator",
-	"sap/ui/core/Fragment"
-], function (Controller, JSONModel, MessageBox, MessageToast, BusyIndicator, Fragment) {
+	"sap/ui/core/Fragment",
+	"sap/ui/table/Table",
+	"sap/ui/table/Column"
+], function (Controller, JSONModel, MessageBox, MessageToast, BusyIndicator, Fragment, Table, Column) {
 	"use strict";
 
 	return Controller.extend("nsipsppprd.uisapui5ipsppprd.controller.Vista_Registro_Factura_Sin_Vale", {
@@ -44,6 +46,7 @@ sap.ui.define([
 		varTotalInsertEjeError: 0,
 		varTotalInsertEjeErrorVal: false,
 		varEstadoSunat1: null,
+		varEstadoPeriodoA: null,		
 		varVariableAsignacionTolerancia: 0,
 
 		onAfterRendering: function () {
@@ -367,7 +370,17 @@ sap.ui.define([
 								o_llave_s.FLAG3 = "";
 								o_vector_s.push(o_llave_s);
 							}
-
+							if (reg.VAL_SOC === "I1" && reg.SOCIEDAD === oModel.getProperty("/usuarioSociedad")) {
+								o_llave_s.SERVICIO = "Validacion_PERIODO_ACTUAL";
+								o_llave_s.CAMPO1 = "";
+								o_llave_s.CAMPO2 = "";
+								o_llave_s.CAMPO3 = "";
+								o_llave_s.ESTADO = reg.APLICA;
+								o_llave_s.FLAG1 = "";
+								o_llave_s.FLAG2 = "";
+								o_llave_s.FLAG3 = "";
+								o_vector_s.push(o_llave_s);
+							}
 							if (reg.VAL_SOC === "V1" && reg.SOCIEDAD === oModel.getProperty("/usuarioSociedad")) {
 								o_llave_s.SERVICIO = "Validacion_porcentaje_tolerancia";
 								o_llave_s.CAMPO1 = reg.APLICA === "X" ? "0.05" : "0.00";;
@@ -434,7 +447,17 @@ sap.ui.define([
 						o_llave_s.FLAG3 = "";
 						o_vector_s.push(o_llave_s);
 					}
-
+ 					if (reg.VAL_SOC === "I1" && reg.SOCIEDAD === oModel.getProperty("/usuarioSociedad")) {
+						o_llave_s.SERVICIO = "Validacion_PERIODO_ACTUAL";
+						o_llave_s.CAMPO1 = "";
+						o_llave_s.CAMPO2 = "";
+						o_llave_s.CAMPO3 = "";
+						o_llave_s.ESTADO = reg.APLICA;
+						o_llave_s.FLAG1 = "";
+						o_llave_s.FLAG2 = "";
+						o_llave_s.FLAG3 = "";
+						o_vector_s.push(o_llave_s);
+					}
 					if (reg.VAL_SOC === "V1" && reg.SOCIEDAD === oModel.getProperty("/usuarioSociedad")) {
 						o_llave_s.SERVICIO = "Validacion_porcentaje_tolerancia";
 						o_llave_s.CAMPO1 = reg.APLICA === "X" ? "0.05" : "0.00";;
@@ -491,6 +514,12 @@ sap.ui.define([
 					this.varEstadoSunat1 = reg.ESTADO;
 				}
 			});
+
+			o_servicios.forEach(reg => {
+				if (reg.SERVICIO === "Validacion_PERIODO_ACTUAL") {
+					this.varEstadoPeriodoA = reg.ESTADO;
+				}
+			});			
 		},
 
 		btnCredenciales: function () {
@@ -1488,10 +1517,34 @@ sap.ui.define([
 															llaveCabecera.value = llaveCabeceraFacValue[i];
 															vectorCabeceraFactura.push(llaveCabecera);
 														}
-														oModel.setProperty("/pages/0/description", varNumFactura);
-														oModel.setProperty("/pages/0/groups/0/elements", vectorCabeceraFactura);
+														if (this.varEstadoPeriodoA=== "X" && (new Date(varFecEmision + " 00:00:00")<new Date(new Date("2026").getFullYear() + 1, 0, 2))) {
+																var dialog = new sap.m.Dialog({
+																	title: "Alerta",
+																	type: "Message",
+																	state: "Warning",
+																	content: new sap.m.Text({
+																		text: "La fecha de emisión que ingresaste  excede el límite permitido. Solo permitido comprobantes del periodo actual"
+																	}),
+																	beginButton: new sap.m.Button({
+																		text: "OK",
+																		press: function () {
+																			dialog.close();
+																			dialog.destroy();
+																		}.bind(this)
+																	}),
+																	afterClose: function () {
+																		dialog.destroy();
+																	}
+																});
+																dialog.open();
+																return;
+															}else{
+																oModel.setProperty("/pages/0/description", varNumFactura);
+																oModel.setProperty("/pages/0/groups/0/elements", vectorCabeceraFactura);
 
-														oModel.setProperty("/listItemCabeceraFactura", vectorCabeceraFactura);
+																oModel.setProperty("/listItemCabeceraFactura", vectorCabeceraFactura);
+															}														
+
 
 														// Detalle de la Factura
 														var cont = 1;
@@ -1881,10 +1934,34 @@ sap.ui.define([
 														llaveCabecera.value = llaveCabeceraFacValue[i];
 														vectorCabeceraFactura.push(llaveCabecera);
 													}
-													oModel.setProperty("/pages/0/description", varNumFactura);
-													oModel.setProperty("/pages/0/groups/0/elements", vectorCabeceraFactura);
+														if (this.varEstadoPeriodoA=== "X" && (new Date(varFecEmision + " 00:00:00")<new Date(new Date("2026").getFullYear() + 1, 0, 2))) {
+																var dialog = new sap.m.Dialog({
+																	title: "Alerta",
+																	type: "Message",
+																	state: "Warning",
+																	content: new sap.m.Text({
+																		text: "La fecha de emisión que ingresaste  excede el límite permitido. Solo permitido comprobantes del periodo actual"
+																	}),
+																	beginButton: new sap.m.Button({
+																		text: "OK",
+																		press: function () {
+																			dialog.close();
+																			dialog.destroy();
+																		}.bind(this)
+																	}),
+																	afterClose: function () {
+																		dialog.destroy();
+																	}
+																});
+																dialog.open();
+																return;
+															}else{
+																oModel.setProperty("/pages/0/description", varNumFactura);
+																oModel.setProperty("/pages/0/groups/0/elements", vectorCabeceraFactura);
 
-													oModel.setProperty("/listItemCabeceraFactura", vectorCabeceraFactura);
+																oModel.setProperty("/listItemCabeceraFactura", vectorCabeceraFactura);
+															}													
+
 
 													// Detalle de la Factura
 													var cont = 1;
@@ -3152,14 +3229,14 @@ sap.ui.define([
 			}
 
 			// Tabla de Documentos
-			var oTablepdf = new sap.ui.table.Table("idListaDocumentos", {
+			var oTablepdf = new Table("idListaDocumentos", {
 				visibleRowCount: 7,
 				alternateRowColors: true,
 				selectionMode: "None",
 				width: "100%",
 				rows: "{myParam>/listTablaDocumentos}"
 			});
-			/*oTablepdf.addColumn(new sap.ui.table.Column({
+			/*oTablepdf.addColumn(new Column({
 				width: "4rem",
 				hAlign: "Center",
 				label: new sap.m.Text({
@@ -3169,7 +3246,7 @@ sap.ui.define([
 					text: "{myParam>clistTabDocuCant}"
 				})
 			}));*/
-			oTablepdf.addColumn(new sap.ui.table.Column({
+			oTablepdf.addColumn(new Column({
 				width: "4rem",
 				hAlign: "Center",
 				label: new sap.m.Text({
@@ -3179,7 +3256,7 @@ sap.ui.define([
 					text: "{myParam>clistTabDocuTipo}"
 				})
 			}));
-			oTablepdf.addColumn(new sap.ui.table.Column({
+			oTablepdf.addColumn(new Column({
 				width: "10rem",
 				hAlign: "Center",
 				label: new sap.m.Text({
@@ -3189,7 +3266,7 @@ sap.ui.define([
 					text: "{myParam>clistTabDocuRUC}"
 				})
 			}));
-			oTablepdf.addColumn(new sap.ui.table.Column({
+			oTablepdf.addColumn(new Column({
 				width: "10rem",
 				hAlign: "Center",
 				label: new sap.m.Text({
@@ -3199,7 +3276,7 @@ sap.ui.define([
 					text: "{myParam>clistTabDocuNumeroComprobante}"
 				})
 			}));
-			oTablepdf.addColumn(new sap.ui.table.Column({
+			oTablepdf.addColumn(new Column({
 				width: "7rem",
 				hAlign: "Center",
 				visible: false,
@@ -3210,7 +3287,7 @@ sap.ui.define([
 					text: "{myParam>clistTabDocuSerie}"
 				})
 			}));
-			oTablepdf.addColumn(new sap.ui.table.Column({
+			oTablepdf.addColumn(new Column({
 				width: "10rem",
 				hAlign: "Center",
 				visible: false,
@@ -3221,7 +3298,7 @@ sap.ui.define([
 					text: "{myParam>clistTabDocuNumero}"
 				})
 			}));
-			oTablepdf.addColumn(new sap.ui.table.Column({
+			oTablepdf.addColumn(new Column({
 				width: "8rem",
 				hAlign: "Center",
 				label: new sap.m.Text({
@@ -3231,7 +3308,7 @@ sap.ui.define([
 					text: "{myParam>clistTabDocuTamano}"
 				})
 			}));
-			oTablepdf.addColumn(new sap.ui.table.Column({
+			oTablepdf.addColumn(new Column({
 				width: "7rem",
 				hAlign: "Center",
 				label: new sap.m.Text({
@@ -3241,7 +3318,7 @@ sap.ui.define([
 					text: "{myParam>clistTabDocuExension}"
 				})
 			}));
-			oTablepdf.addColumn(new sap.ui.table.Column({
+			oTablepdf.addColumn(new Column({
 				width: "18rem",
 				hAlign: "Center",
 				label: new sap.m.Text({
@@ -3263,7 +3340,7 @@ sap.ui.define([
 
 				})
 			}));
-			oTablepdf.addColumn(new sap.ui.table.Column({
+			oTablepdf.addColumn(new Column({
 				width: "3rem",
 				hAlign: "Center",
 				label: new sap.m.Text({

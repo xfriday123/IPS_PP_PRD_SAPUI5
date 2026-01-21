@@ -56,6 +56,7 @@ sap.ui.define([
 		varTotalInsertEjeError: 0,
 		varTotalInsertEjeErrorVal: false,
 		varEstadoSunat1: null,
+		varEstadoPeriodoA: null,
 		varVariableAsignacionTolerancia: 0,
 		token: "",
 
@@ -553,7 +554,7 @@ sap.ui.define([
 								o_llave_s.FLAG3 = "";
 								o_vector_s.push(o_llave_s);
 							}
-/* 							if (reg.VAL_SOC === "I1" && reg.SOCIEDAD === oModel.getProperty("/usuarioSociedad")) {
+ 							if (reg.VAL_SOC === "I1" && reg.SOCIEDAD === oModel.getProperty("/usuarioSociedad")) {
 								o_llave_s.SERVICIO = "Validacion_PERIODO_ACTUAL";
 								o_llave_s.CAMPO1 = "";
 								o_llave_s.CAMPO2 = "";
@@ -563,7 +564,7 @@ sap.ui.define([
 								o_llave_s.FLAG2 = "";
 								o_llave_s.FLAG3 = "";
 								o_vector_s.push(o_llave_s);
-							} */
+							} 
 							if (reg.VAL_SOC === "V1" && reg.SOCIEDAD === oModel.getProperty("/usuarioSociedad")) {
 								o_llave_s.SERVICIO = "Validacion_porcentaje_tolerancia";
 								o_llave_s.CAMPO1 = reg.APLICA === "X" ? "0.05" : "0.00";;
@@ -630,7 +631,7 @@ sap.ui.define([
 						o_llave_s.FLAG3 = "";
 						o_vector_s.push(o_llave_s);
 					}
-/* 					if (reg.VAL_SOC === "I1" && reg.SOCIEDAD === oModel.getProperty("/usuarioSociedad")) {
+ 					if (reg.VAL_SOC === "I1" && reg.SOCIEDAD === oModel.getProperty("/usuarioSociedad")) {
 						o_llave_s.SERVICIO = "Validacion_PERIODO_ACTUAL";
 						o_llave_s.CAMPO1 = "";
 						o_llave_s.CAMPO2 = "";
@@ -640,7 +641,7 @@ sap.ui.define([
 						o_llave_s.FLAG2 = "";
 						o_llave_s.FLAG3 = "";
 						o_vector_s.push(o_llave_s);
-					} */
+					} 
 					if (reg.VAL_SOC === "V1" && reg.SOCIEDAD === oModel.getProperty("/usuarioSociedad")) {
 						o_llave_s.SERVICIO = "Validacion_porcentaje_tolerancia";
 						o_llave_s.CAMPO1 = reg.APLICA === "X" ? "0.05" : "0.00";;
@@ -697,11 +698,11 @@ sap.ui.define([
 					this.varEstadoSunat1 = reg.ESTADO;
 				}
 			});
-/* 			o_servicios.forEach(reg => {
+			o_servicios.forEach(reg => {
 				if (reg.SERVICIO === "Validacion_PERIODO_ACTUAL") {
 					this.varEstadoPeriodoA = reg.ESTADO;
 				}
-			});	 */			
+			});				
 		},
 
 		convertirDecimal: function (valor) {
@@ -3815,8 +3816,31 @@ sap.ui.define([
 															llaveCabecera.value = llaveCabeceraFacValue[i];
 															vectorCabeceraFactura.push(llaveCabecera);
 														}
+														if (this.varEstadoPeriodoA=== "X" && (new Date(varFecEmision + " 00:00:00")<new Date(new Date("2026").getFullYear() + 1, 0, 2))) {
+																var dialog = new sap.m.Dialog({
+																	title: "Alerta",
+																	type: "Message",
+																	state: "Warning",
+																	content: new sap.m.Text({
+																		text: "La fecha de emisión que ingresaste  excede el límite permitido. Solo permitido comprobantes del periodo actual"
+																	}),
+																	beginButton: new sap.m.Button({
+																		text: "OK",
+																		press: function () {
+																			dialog.close();
+																			dialog.destroy();
+																		}.bind(this)
+																	}),
+																	afterClose: function () {
+																		dialog.destroy();
+																	}
+																});
+																dialog.open();
+																return;
+															}else{
 																oModel.setProperty("/pages/0/description", varNumFactura);
 																oModel.setProperty("/listItemCabeceraFactura", vectorCabeceraFactura);
+															}		
 																						
 													
 															

@@ -279,8 +279,8 @@ sap.ui.define([
                             o_llave_s.SOCIEDAD = reg.SOCIEDAD;
                             o_vector_s.push(o_llave_s);
                         }
-/*                         if (reg.VAL_SOC === "I1") {
-                            o_llave_s.SERVICIO = "Validacion_PERIODO_ACTUAL";//
+                         if (reg.VAL_SOC === "I1") {
+                            o_llave_s.SERVICIO = "Validacion_PERIODO_ACTUAL";
                             o_llave_s.CAMPO1 = "";
                             o_llave_s.CAMPO2 = "";
                             o_llave_s.CAMPO3 = "";
@@ -290,7 +290,7 @@ sap.ui.define([
                             o_llave_s.FLAG3 = "";
                             o_llave_s.SOCIEDAD = reg.SOCIEDAD;
                             o_vector_s.push(o_llave_s);
-                        } */
+                        } 
                         if (reg.VAL_SOC === "V1") {
                             o_llave_s.SERVICIO = "Validacion_porcentaje_tolerancia";
                             o_llave_s.CAMPO1 = reg.APLICA === "X" ? "0.05" : "0.00";;
@@ -2155,12 +2155,14 @@ sap.ui.define([
             }
         },
 
-        pressActualizarServicio: function (evt) {
+        pressActualizarServicio: function (evt) {//
             var oItem = evt.getSource();
             var oContext = oItem.getBindingContext("myParam");
             var objeto = oContext.getObject();
             var url = "" + this.varTableURL + "/";
-            var oModel = new sap.ui.model.odata.v2.ODataModel(url, true);
+            //var oModel = new sap.ui.model.odata.v2.ODataModel(url, true);
+            var oView = this.getView();
+            var oModel = oView.getModel("myParam");
             if (objeto.SERVICIO === "Validacion_CPE_SUNAT") {
                 var dialogA = new sap.m.Dialog({
                     title: "Mensaje de confirmación",
@@ -2257,7 +2259,7 @@ sap.ui.define([
                     }.bind(this)
                 });
                 dialogA.open();
-            /* }else if (objeto.SERVICIO === "Validacion_PERIODO_ACTUAL") { */
+             }else if (objeto.SERVICIO === "Validacion_PERIODO_ACTUAL") { 
                 var dialogA = new sap.m.Dialog({
                     title: "Mensaje de confirmación",
                     type: "Message",
@@ -4432,8 +4434,8 @@ sap.ui.define([
             if (est !== "" && est !== null && est !== undefined) {
                 if (est === "Validacion_CPE_SUNAT") {
                     return "Habilitar / Inhabilitar";
-              /*   }else if (est === "Validacion_PERIODO_ACTUAL") {
-                    return "Habilitar / Inhabilitar";        */             
+                 }else if (est === "Validacion_PERIODO_ACTUAL") {
+                    return "Habilitar / Inhabilitar";                     
                 } else if (est === "Validacion_dias_habiles") {
                     return "Habilitar / Inhabilitar";
                 } else if (est === "Validacion_dias_calendario") { //I@MM-16/12/2021-Ticket-2021-999
@@ -4455,7 +4457,7 @@ sap.ui.define([
             if (est !== "" && est !== null && est !== undefined) {
                 if (est === "Validacion_CPE_SUNAT") {
                     return "sap-icon://edit";
-                /* } else if (est === "Validacion_PERIODO_ACTUAL") {       */              
+                 } else if (est === "Validacion_PERIODO_ACTUAL") {                    
                     return "sap-icon://edit";                    
                 } else if (est === "Validacion_dias_habiles") {
                     return "sap-icon://edit";
