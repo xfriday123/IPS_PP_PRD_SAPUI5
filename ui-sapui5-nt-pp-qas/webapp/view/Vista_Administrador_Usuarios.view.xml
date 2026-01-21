@@ -83,19 +83,17 @@
 											<core:Icon src="sap-icon://activity-items" alt="Cart" size="1.25rem"/>
 											<Title id="idConteoUsers" text="Tabla de Proveedores ({myParam>/listUsuarios/length})" titleStyle="H3"/>
 											<ToolbarSpacer/>
-
-											<!-- NUEVO CODIGO-->
-										
-											<Input id="idSearchUsuario" value="" type="Text" placeholder="Ingrese razon social..." liveChange="onSearchUsuario" required="true" width="20%" editable="true"
-												maxLength="16"/>
-											<Button icon="sap-icon://excel-attachment" text="Exportar" tooltip="Exportar Proveedores a Excel" press="onPressExcelCentroCosto" type="Transparent"/>
-											<!--  -->
-
 											<CheckBox id="idChaeckAdministrador" text="Administrador" select="funcionAdministrador" valueState="Warning" selected="false" editable="true"/>
 											<CheckBox id="idChaeckEstandar" text="Estándar" select="funcionEstandar" valueState="Warning" selected="false" editable="true"/>
 											<CheckBox id="idChaeckAvanzado" text="Avanzado" select="funcionAvanzado" valueState="Warning" selected="false" editable="true" visible="false"/>
 											<Input id="idTxtRuc" value="" type="Text" placeholder="Ingrese RUC" liveChange="btnBuscarRuc" required="true" width="20%" editable="true"
 												maxLength="16"/>
+											<!-- NUEVO CODIGO-->
+										
+											<Input id="idSearchUsuario" value="" type="Text" placeholder="Ingrese razon social..." liveChange="onSearchUsuario" required="true" width="20%" editable="true"
+												maxLength="16"/>
+											<Button icon="sap-icon://excel-attachment" text="Exportar" tooltip="Exportar Proveedores a Excel" press="onPressExcelProveedores" type="Transparent"/>
+											<!--  -->												
 										</Toolbar>
 										
 									</tab:toolbar>

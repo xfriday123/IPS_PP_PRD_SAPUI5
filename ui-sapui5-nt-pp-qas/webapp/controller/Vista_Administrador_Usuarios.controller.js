@@ -202,7 +202,7 @@ sap.ui.define([
                     data.forEach(reg => {
                         o_llave = {};
                         o_llave.AUTORIZACION = reg.GPO_AUT === "GADM" ? "ADMIN" : "ESTAN";
-                        o_llave.CORREO = reg.CORREO  || "";
+                        o_llave.CORREO = reg.CORREO || "";
                         o_llave.ESTADO = "";
                         o_llave.ESTADOG = "";
                         o_llave.LIFNR = "";
@@ -3456,7 +3456,7 @@ sap.ui.define([
                             checkBox02
                         ]
                     }),
-                     new sap.m.Toolbar({
+                    new sap.m.Toolbar({
                         height: "auto",
                         width: "100%",
                         content: [new sap.m.Label({
@@ -3466,13 +3466,13 @@ sap.ui.define([
                         }),
                         new sap.m.Input({
                             id: "idCorreo",
-                            value: objeto.CORREO || "",
+                            value: objeto.CORREO,
                             placeholder: "Ingrese correo electrónico...",
                             width: "70%",
                             editable: true
                         })
                         ]
-                    }),
+                    })
                 ],
                 beginButton: new sap.m.Button({
                     text: 'Guardar',
@@ -3513,7 +3513,7 @@ sap.ui.define([
                                     }
                                     console.log(oEnvOdata);
 
-                                    // PARAMETRO SOLO PARA ADMIN
+                                    // PARAMETRO SOLO PARA ADMIN"CORREO": sap.ui.getCore().byId("idCorreo").getValue()
                                     let o_tipo_de_usuario = oModel.getProperty("/listTipoDeUsuario");
                                     let o_param_tipo_de_usuario = o_tipo_de_usuario === "GADM" ? "&USR=" + oModel.getProperty("/usuarioLoginID") : "";
 
@@ -3758,7 +3758,7 @@ sap.ui.define([
 
         //================= CODIGO NUEVO =======================
         onSearchUsuario: function (oEvent) {
-            var sNombre = oEvent.getParameter("value"); 
+            var sNombre = oEvent.getParameter("value");
             var filters1 = [];
             var filtersT = [];
 
@@ -3766,10 +3766,10 @@ sap.ui.define([
             this.getView().byId("idChaeckAdministrador").setSelected(false);
 
             if (sNombre) {
-               
+
                 var filter = new sap.ui.model.Filter("NOM_USUARIO", sap.ui.model.FilterOperator.Contains, sNombre);
                 filters1.push(filter);
-                filtersT.push(new sap.ui.model.Filter(filters1, false)); 
+                filtersT.push(new sap.ui.model.Filter(filters1, false));
             }
 
             var oTable = this.getView().byId("idTableUser");
@@ -4571,14 +4571,21 @@ sap.ui.define([
             }); */
         },
 
+        onInitTest: function () {
+            alert("Controller cargado");
+        },
 
+        onPressExcelProveedores: function () {
+            
 
-        onPressExcelCentroCosto: function () {
             var aColumns = [
-                { label: 'ID CECO', property: 'OBJ_CO', type: 'string' },
-                { label: 'Descripción', property: 'DESC_OBJ_CO', type: 'string' }
+                { label: 'Usuario', property: 'US_USUARIO', type: 'string' },
+                { label: 'Razón Social', property: 'NOM_USUARIO', type: 'string' },
+                { label: 'Correo Portal', property: 'CORREO', type: 'string' },
+                { label: 'Autorización', property: 'AUTORIZACION', type: 'string' },
+                { label: 'Sociedad', property: 'SOCIEDAD', type: 'string' }
             ];
-            this.exportTableToExcel("/listaObj_Co", aColumns, "ReporteCECO.xlsx");
+            this.exportTableToExcel("/listUsuarios", aColumns, "ReporteProveedores.xlsx");
         },
 
         exportTableToExcel: function (sModelPath, aColumns, sFileName) {

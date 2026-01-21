@@ -1,0 +1,9 @@
+  "destinations": [
+    {
+      "name": "CapbipsQAS",
+      "url": "http://localhost:8080",
+      "forwardAuthToken": true
+    }
+  ],
+  "VCAP_SERVICES": {}
+}

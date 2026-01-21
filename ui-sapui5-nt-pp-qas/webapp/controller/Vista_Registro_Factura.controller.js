@@ -71,7 +71,7 @@ sap.ui.define([
 			this.token = oModel.getProperty("/token");
 			console.log("this.token");
 			console.log(this.token);
-		},
+		},  
 
 		metObtenerTipoDeCambio: function () { //20220520
 
