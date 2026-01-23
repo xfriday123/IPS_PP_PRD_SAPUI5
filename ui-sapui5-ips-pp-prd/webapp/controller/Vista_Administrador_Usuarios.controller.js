@@ -201,6 +201,7 @@ sap.ui.define([
                     data.forEach(reg => {
                         o_llave = {};
                         o_llave.AUTORIZACION = reg.GPO_AUT === "GADM" ? "ADMIN" : "ESTAN";
+                        o_llave.CORREO = reg.CORREO || "";
                         o_llave.EMAIL = "";
                         o_llave.ESTADO = "";
                         o_llave.ESTADOG = "";
@@ -3457,6 +3458,23 @@ sap.ui.define([
                             checkBox02
                         ]
                     }),
+                    new sap.m.Toolbar({
+                        height: "auto",
+                        width: "100%",
+                        content: [new sap.m.Label({
+                            text: "Correo : ",
+                            textAlign: "Right",
+                            width: "30%"
+                        }),
+                        new sap.m.Input({
+                            id: "idCorreo",
+                            value: objeto.CORREO,
+                            placeholder: "Ingrese correo electrónico...",
+                            width: "70%",
+                            editable: true
+                        })
+                        ]
+                    })
                 ],
                 beginButton: new sap.m.Button({
                     text: 'Guardar',
@@ -3492,11 +3510,12 @@ sap.ui.define([
                                         "TABLA": "T_USER",
                                         "SOCIEDAD": objeto.SOCIEDAD,
                                         "ID_USR": objeto.ID_USR,
-                                        "GPO_AUT": o_autorizacion
+                                        "GPO_AUT": o_autorizacion,
+                                        "CORREO": sap.ui.getCore().byId("idCorreo").getValue()
                                     }
                                     console.log(oEnvOdata);
 
-                                    // PARAMETRO SOLO PARA ADMIN
+                                    // PARAMETRO SOLO PARA ADMIN"CORREO": sap.ui.getCore().byId("idCorreo").getValue()
                                     let o_tipo_de_usuario = oModel.getProperty("/listTipoDeUsuario");
                                     let o_param_tipo_de_usuario = o_tipo_de_usuario === "GADM" ? "&USR=" + oModel.getProperty("/usuarioLoginID") : "";
 
@@ -3738,6 +3757,26 @@ sap.ui.define([
             var binding = list.getBinding("rows");
             binding.filter(new sap.ui.model.Filter(filtersT, true));
         },
+        //================= CODIGO NUEVO =======================
+        onSearchUsuario: function (oEvent) {
+            var sNombre = oEvent.getParameter("value");
+            var filters1 = [];
+            var filtersT = [];
+
+            this.getView().byId("idChaeckEstandar").setSelected(false);
+            this.getView().byId("idChaeckAdministrador").setSelected(false);
+
+            if (sNombre) {
+
+                var filter = new sap.ui.model.Filter("NOM_USUARIO", sap.ui.model.FilterOperator.Contains, sNombre);
+                filters1.push(filter);
+                filtersT.push(new sap.ui.model.Filter(filters1, false));
+            }
+
+            var oTable = this.getView().byId("idTableUser");
+            var oBinding = oTable.getBinding("rows");
+            oBinding.filter(new sap.ui.model.Filter(filtersT, true));
+        },        
         onPressCrearEmpresa: function (evt) {
 
             var oThis = this;
@@ -4528,6 +4567,42 @@ sap.ui.define([
                 error: function (oError) { }.bind(this)
             }); */
         },
+        onPressExcelProveedores: function () {
+            
+
+            var aColumns = [
+                { label: 'Usuario', property: 'US_USUARIO', type: 'string' },
+                { label: 'Razón Social', property: 'NOM_USUARIO', type: 'string' },
+                { label: 'Correo Portal', property: 'CORREO', type: 'string' },
+                { label: 'Autorización', property: 'AUTORIZACION', type: 'string' },
+                { label: 'Sociedad', property: 'SOCIEDAD', type: 'string' }
+            ];
+            this.exportTableToExcel("/listUsuarios", aColumns, "ReporteProveedores.xlsx");
+        },
+
+        exportTableToExcel: function (sModelPath, aColumns, sFileName) {
+            var oModel = this.getView().getModel("myParam");
+            var aData = oModel.getProperty(sModelPath);
+            if (!aData || aData.length == 0) {
+                MessageToast.show("No hay datos para exportar");
+                return;
+            }
+            var oSettings = {
+                workbook: {
+                    columns: aColumns
+                },
+                dataSource: aData,
+                fileName: sFileName
+            };
+            var oSheet = new sap.ui.export.Spreadsheet(oSettings);
+            oSheet.build()
+                .then(function () {
+                    MessageToast.show("Archivo exportado con éxito");
+                })
+                .catch(function (oError) {
+                    MessageToast.show("Error al exportar el archivo: " + oError);
+                });
+        },        
         onExport: function () {
             var aCols, aProducts, oSettings, oSheet;
             aCols = this.createColumnConfig();

@@ -88,6 +88,9 @@
 											<CheckBox id="idChaeckAvanzado" text="Avanzado" select="funcionAvanzado" valueState="Warning" selected="false" editable="true" visible="false"/>
 											<Input id="idTxtRuc" value="" type="Text" placeholder="Ingrese RUC" liveChange="btnBuscarRuc" required="true" width="20%" editable="true"
 												maxLength="16"/>
+											<Input id="idSearchUsuario" value="" type="Text" placeholder="Ingrese razon social..." liveChange="onSearchUsuario" required="true" width="20%" editable="true"
+												maxLength="16"/>
+											<Button icon="sap-icon://excel-attachment" text="Exportar" tooltip="Exportar Proveedores a Excel" press="onPressExcelProveedores" type="Transparent"/>												
 										</Toolbar>
 										
 									</tab:toolbar>
@@ -157,6 +160,19 @@
 												<a:Avatar src="sap-icon://accept" displaySize="XS" visible="{path: 'myParam>SEC_8',formatter: '.txtVisibleForm'}" displayShape="Square"/>
 											</tab:template>
 										</tab:Column>-->
+										<tab:Column width="25%" hAlign="Center">
+											<Text text="Razón Social"/>
+											<tab:template>
+												<Label text="{myParam>NOM_USUARIO}"/>
+											</tab:template>
+										</tab:Column>
+
+										<tab:Column width="25%" hAlign="Center">
+											<Text text="Correo Portal"/>
+											<tab:template>
+												<Label text="{myParam>CORREO}"/>
+											</tab:template>
+										</tab:Column>										
 										<tab:Column width="10%" hAlign="Center">
 											<Text text="Acción"/>
 											<tab:template>

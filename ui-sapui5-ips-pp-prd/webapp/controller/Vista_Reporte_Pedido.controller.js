@@ -89,28 +89,16 @@ sap.ui.define([
             } else {
                 valorBuscado = "HOJA_ENTRADA";
             }
-
             if (sQuery && sQuery.length > 0) {
-                var filter = new sap.ui.model.Filter(valorBuscado, sap.ui.model.FilterOperator.Contains, sQuery);
+                var filter = new sap.ui.model.Filter("PEDIDO", sap.ui.model.FilterOperator.Contains, sQuery);
                 aFilters.push(filter);
-                filter = new sap.ui.model.Filter("DOC_MATERIAL", sap.ui.model.FilterOperator.Contains, sQuery);
-                aFilters.push(filter);
-                filter = new sap.ui.model.Filter("HOJA_ENTRADA", sap.ui.model.FilterOperator.Contains, sQuery);
-                aFilters.push(filter);
-
-                // Actualiza la lista
-                var list = this.byId("idListMaster1");
-                var binding = list.getBinding("items");
-                binding.filter(new sap.ui.model.Filter(aFilters, false), "Application");
-            } else if (sQuery.length === 0) {
-                var filter = new sap.ui.model.Filter(valorBuscado, sap.ui.model.FilterOperator.Contains, sQuery);
-                aFilters.push(filter);
-
-                // Actualiza la lista
-                var list = this.byId("idListMaster1");
-                var binding = list.getBinding("items");
-                binding.filter(aFilters, "Application");
             }
+            // Actualiza la lista
+            var list = this.byId("idListMaster1");
+            var binding = list.getBinding("items");
+            binding.filter(aFilters, "Application");
+            //binding.filter(new sap.ui.model.Filter(aFilters, false), "Application");          
+
 
         },
         _onRouteMatched: function () {
